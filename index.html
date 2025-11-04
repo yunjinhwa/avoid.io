@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="KO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Avoid Boxes</title>
+
+    <!-- 레트로 느낌의 모노 폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet"/>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- 간단한 타이틀/설명 -->
+    <header class="site-header">
+      <h1>피하기.io</h1>
+      <p class="subtitle">← → 로 이동 • 아이템을 먹고 오래 살아남기!</p>
+    </header>
+
+    <!-- 게임 영역 -->
+    <main class="game-wrap">
+      <canvas id="gameCanvas" width="400" height="500" aria-label="Avoid Boxes Game"></canvas>
+      <!-- 시작 오버레이 -->
+        <div id="startOverlay" class="overlay">
+            <h2 class="title">피하기.io</h2>
+            <p class="desc">아이템을 이용해 오래 살아남기!</p>
+            <div class="legend-inline">
+            ▲ 빨강(난이도↑ 5초)<br>
+            ● 골드(무적 5초)<br>
+            ◆ 파랑(시간 -5초)
+            </div>
+            <button id="startBtn" class="btn">게임 시작</button>
+            <div class="help">Enter / Space / 클릭으로 시작</div>
+        </div>
+      <div class="hint">ENTER: 재시작</div>
+    </main>
+
+    <footer class="legend">
+      <span class="swatch red"></span>빨강(난이도↑ 5초)
+      <span class="sep">•</span>
+      <span class="swatch gold"></span>골드(무적 5초)
+      <span class="sep">•</span>
+      <span class="swatch blue"></span>파랑(시간 -5초)
+    </footer>
+
+    <script src="js/avoid_boxes.js"></script>
+  </body>
+</html>

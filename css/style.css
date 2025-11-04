@@ -1,0 +1,109 @@
+/* 전체 레이아웃/배경 */
+:root{
+  --bg1:#0f1020; --bg2:#1c2240; --ink:#e8ebff;
+  --panel:#161a33; --border:#2e3568;
+  --glow:#98a2ff; --gold:#ffd84a; --red:#ff5a5a; --blue:#58a6ff;
+}
+
+*{ box-sizing: border-box; }
+html,body{
+  height:100%;
+  margin:0;
+  color:var(--ink);
+  font-family: "VT323", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .3px;
+  background: radial-gradient(1200px 800px at 50% -20%, #263075 0%, transparent 60%),
+              linear-gradient(180deg, var(--bg1), var(--bg2));
+  overflow-x:hidden;
+}
+
+.site-header{
+  text-align:center;
+  margin:22px 0 8px;
+}
+.site-header h1{
+  margin:0;
+  font-size:48px;
+  text-shadow: 0 2px 14px rgba(152,162,255,.45);
+}
+.subtitle{
+  opacity:.85; margin-top:4px; font-size:22px;
+}
+
+/* 게임 캔버스 꾸미기 */
+/* 시작 오버레이 */
+.overlay{
+  position:absolute;
+  width:400px; height:500px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:10px;
+  border-radius:16px;
+  pointer-events:auto;
+  background: linear-gradient(180deg, rgba(8,10,25,.86), rgba(6,8,22,.88));
+  border:1px solid rgba(46,53,104,.5);
+  box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 40px rgba(152,162,255,.22);
+}
+.game-wrap{ position:relative; }      /* 오버레이 포지셔닝을 위해 부모를 relative로 */
+.overlay .title{
+  margin:0; font-size:40px; letter-spacing:.5px;
+  text-shadow:0 2px 14px rgba(152,162,255,.45);
+}
+.overlay .desc{ opacity:.9; margin:0; font-size:20px; }
+.legend-inline{ font-size:18px; opacity:.9; }
+.overlay .help{ font-size:16px; opacity:.7; }
+
+.btn{
+  padding:10px 18px; font-size:20px; border-radius:10px; cursor:pointer;
+  background:#2a3172; color:#e8ebff; border:1px solid #3e49a8;
+  box-shadow: 0 6px 16px rgba(0,0,0,.35), inset 0 0 0 2px rgba(152,162,255,.2);
+  transition: transform .08s ease, box-shadow .12s ease, background .12s ease;
+}
+.btn:hover{ transform: translateY(-1px); background:#343d8f; }
+.btn:active{ transform: translateY(1px); }
+
+/* 숨김 헬퍼 */
+.hidden{ display:none !important; }
+
+.game-wrap{
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+canvas{
+  display:block;
+  background: linear-gradient(180deg, #0e1230 0%, #0a0d22 100%);
+  border-radius:16px;
+  border:1px solid var(--border);
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.35),
+    0 0 0 3px rgba(46,53,104,.35) inset,
+    0 0 40px rgba(152,162,255,.25);
+  image-rendering: pixelated;
+}
+
+/* 하단 힌트/전설 */
+.hint{ font-size:18px; opacity:.9 }
+.legend{
+  text-align:center; margin:14px 0 26px; font-size:20px; opacity:.95;
+}
+.legend .swatch{
+  display:inline-block; width:14px; height:14px; border-radius:3px; margin-right:6px; vertical-align:-2px;
+  box-shadow:0 0 12px rgba(255,255,255,.25);
+}
+.legend .red{ background:#ff5a5a; }
+.legend .gold{ background:#ffd84a; }
+.legend .blue{ background:#58a6ff; }
+.legend .sep{ opacity:.5; margin:0 10px; }
+
+/* 반짝이는 테두리 애니메이션 (미세) */
+canvas{
+  animation: borderGlow 2.8s ease-in-out infinite;
+}
+@keyframes borderGlow{
+  0%,100%{ box-shadow:
+    0 10px 30px rgba(0,0,0,.35),
+    0 0 0 3px rgba(46,53,104,.30) inset,
+    0 0 26px rgba(152,162,255,.20); }
+  50%{ box-shadow:
+    0 10px 30px rgba(0,0,0,.35),
+    0 0 0 3px rgba(46,53,104,.40) inset,
+    0 0 46px rgba(152,162,255,.32); }
+}
